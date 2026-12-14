@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INVOICKIT 7.2</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #f3f8f5;
+  color: #183b2b;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #087f50;
+  color: white;
+  padding: 25px 16px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 29px;
+  letter-spacing: 1px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 16px;
+}
+
+h2 {
+  color: #087f50;
+}
+
+#search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbded2;
+  border-radius: 12px;
+  font-size: 16px;
+  margin: 10px 0 18px;
+  background: white;
+}
+
+#apps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.app-card {
+  background: white;
+  border: 1px solid #e0ece4;
+  border-radius: 16px;
+  padding: 15px 10px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,.04);
+}
+
+.app-card.selected {
+  border: 2px solid #087f50;
+}
+
+.app-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  background: #e3f4e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  font-size: 32px;
+}
+
+.app-card h3 {
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+.app-card p {
+  font-size: 12px;
+  color: #668071;
+}
+
+button, .play-button {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 13px;
+  background: #087f50;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.play-button {
+  background: #e6f3eb;
+  color: #087f50;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.section {
+  background: white;
+  padding: 17px;
+  margin-top: 22px;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.04);
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 13px;
+  border: 1px solid #cbded2;
+  border-radius: 10px;
+  font-size: 15px;
+  background: white;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.review {
+  border-bottom: 1px solid #e6eee8;
+  padding: 13px 0;
+}
+
+.review:last-child {
+  border-bottom: none;
+}
+
+.review strong {
+  color: #087f50;
+}
+
+.stars {
+  color: #e5a500;
+  margin: 5px 0;
+}
+
+.small {
+  font-size: 12px;
+  color: #718579;
+}
+
+#status {
+  padding: 10px;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-size: 14px;
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718579;
+  font-size: 12px;
+}
+
+@media (max-width: 350px) {
+  #apps {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>INVOICKIT</h1>
+  <p>Discover apps. Share reviews.</p>
+  <small>Version 7.2</small>
+</header>
+
+<div class="container">
+
+  <h2>Discover Apps</h2>
+
+  <input
+    type="search"
+    id="search"
+    placeholder="Search for an app..."
+    autocomplete="off"
+  >
+
+  <div id="apps">
+    <p>Loading apps...</p>
+  </div>
+
+  <div class="section">
+    <h2 id="reviewHeading">Write a Review</h2>
+
+    <form id="reviewForm">
+
+      <label>Your name</label>
+      <input
+        id="username"
+        type="text"
+        maxlength="40"
+        placeholder="Enter your name"
+        required
+      >
+
+      <label>Select app</label>
+      <select id="appName" required>
+        <option value="Instagram">Instagram</option>
+        <option value="TikTok">TikTok</option>
+        <option value="Threads">Threads</option>
+        <option value="Facebook">Facebook</option>
+        <option value="WhatsApp">WhatsApp</option>
+        <option value="Telegram">Telegram</option>
+        <option value="YouTube">YouTube</option>
+        <option value="X">X</option>
+      </select>
+
+      <label>Your rating</label>
+      <select id="rating" required>
+        <option value="5">★★★★★ - Excellent</option>
+        <option value="4">★★★★ - Very good</option>
+        <option value="3">★★★ - Good</option>
+        <option value="2">★★ - Fair</option>
+        <option value="1">★ - Poor</option>
+      </select>
+
+      <label>Your review</label>
+      <textarea
+        id="reviewText"
+        maxlength="1000"
+        placeholder="Write your review..."
+        required
+      ></textarea>
+
+      <button id="submitButton" type="submit">
+        Submit Review
+      </button>
+
+    </form>
+
+    <div id="status"></div>
+  </div>
+
+  <div class="section">
+
+    <h2 id="communityHeading">Community Reviews</h2>
+
+    <p class="small" id="reviewCount">Loading reviews...</p>
+
+    <button type="button" id="showAll">
+      Show All Reviews
+    </button>
+
+    <div id="reviewsList">
+      <p>Connecting to INVOICKIT...</p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  INVOICKIT 7.2 · Community App Reviews
+</footer>
+
+<script>
+"use strict";
+
+/* EXISTING SUPABASE CONNECTION */
+
+const SUPABASE_URL =
+  "https://vkfohirigjqhunhhztpd.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_0uHV10L6YIYapeDjdHT-EA_arAcVhnp";
+
+const TABLE = "Reviews";
+
+const headers = {
+  "apikey": SUPABASE_KEY,
+  "Authorization": "Bearer " + SUPABASE_KEY,
+  "Content-Type": "application/json"
+};
+
+/* APP INFORMATION */
+
+const appData = [
+  { name: "Instagram", icon: "📸" },
+  { name: "TikTok", icon: "🎵" },
+  { name: "Threads", icon: "🧵" },
+  { name: "Facebook", icon: "📘" },
+  { name: "WhatsApp", icon: "💬" },
+  { name: "Telegram", icon: "✈️" },
+  { name: "YouTube", icon: "▶️" },
+  { name: "X", icon: "𝕏" }
+];
+
+let allReviews = [];
+let selectedApp = null;
+
+/* STATUS MESSAGE */
+
+function showStatus(message, success) {
+  const box = document.getElementById("status");
+
+  box.textContent = message;
+  box.style.display = "block";
+  box.style.background = success ? "#e3f5e9" : "#ffe8e8";
+  box.style.color = success ? "#087f50" : "#b42318";
+}
+
+/* SAFE TEXT DISPLAY */
+
+function addText(parent, tag, value, className) {
+  const element = document.createElement(tag);
+  element.textContent = value == null ? "" : String(value);
+
+  if (className) {
+    element.className = className;
+  }
+
+  parent.appendChild(element);
+  return element;
+}
+
+/* DISPLAY APP CARDS */
+
+function renderApps(filter = "") {
+  const container = document.getElementById("apps");
+  container.replaceChildren();
+
+  const matches = appData.filter(app =>
+    app.name.toLowerCase().includes(filter.toLowerCase())
+  );
+
+  if (matches.length === 0) {
+    addText(container, "p", "No apps found.");
+    return;
+  }
+
+  matches.forEach(app => {
+    const card = document.createElement("div");
+    card.className = "app-card";
+
+    if (selectedApp === app.name) {
+      card.classList.add("selected");
+    }
+
+    addText(card, "div", app.icon, "app-icon");
+    addText(card, "h3", app.name);
+
+    const count = allReviews.filter(
+      review => review.app_name === app.name
+    ).length;
+
+    addText(card, "p", count + " reviews");
+
+    const selectButton = document.createElement("button");
+    selectButton.textContent = "View Reviews";
+
+    selectButton.addEventListener("click", () => {
+      selectedApp = app.name;
+
+      document.getElementById("appName").value = app.name;
+      document.getElementById("communityHeading").textContent =
+        app.name + " Reviews";
+
+      renderApps(document.getElementById("search").value);
+      renderReviews();
+    });
+
+    card.appendChild(selectButton);
+
+    const playLink = document.createElement("a");
+    playLink.className = "play-button";
+    playLink.textContent = "Find on Google Play";
+    playLink.href =
+      "https://play.google.com/store/search?q=" +
+      encodeURIComponent(app.name) +
+      "&c=apps";
+
+    playLink.target = "_blank";
+    playLink.rel = "noopener noreferrer";
+
+    card.appendChild(playLink);
+    container.appendChild(card);
+  });
+}
+
+/* LOAD REVIEWS FROM SUPABASE */
+
+async function loadReviews() {
+  const list = document.getElementById("reviewsList");
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/" + TABLE +
+      "?select=*&order=created_at.desc",
+      {
+        method: "GET",
+        headers: headers
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not load reviews. Check your connection.");
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error("Unexpected review data.");
+    }
+
+    allReviews = data;
+
+    renderApps(document.getElementById("search").value);
+    renderReviews();
+
+  } catch (error) {
+    list.textContent = error.message;
+    document.getElementById("reviewCount").textContent =
+      "Reviews could not be loaded.";
+  }
+}
+
+/* DISPLAY REVIEWS */
+
+function renderReviews() {
+  const list = document.getElementById("reviewsList");
+  list.replaceChildren();
+
+  const visibleReviews = selectedApp
+    ? allReviews.filter(review =>
+        review.app_name === selectedApp
+      )
+    : allReviews;
+
+  document.getElementById("reviewCount").textContent =
+    visibleReviews.length + " reviews";
+
+  if (visibleReviews.length === 0) {
+    addText(list, "p", "No reviews yet. Be the first to review!");
+    return;
+  }
+
+  visibleReviews.forEach(review => {
+    const box = document.createElement("div");
+    box.className = "review";
+
+    addText(box, "strong", review.username || "Anonymous");
+
+    addText(box, "div", review.app_name || "App");
+
+    const rating = Number(review.rating) || 0;
+
+    addText(
+      box,
+      "div",
+      "★".repeat(Math.max(0, Math.min(5, rating))) +
+      "☆".repeat(5 - Math.max(0, Math.min(5, rating))),
+      "stars"
+    );
+
+    addText(box, "p", review.review || "");
+
+    if (review.created_at) {
+      const date = new Date(review.created_at);
+
+      if (!Number.isNaN(date.getTime())) {
+        addText(
+          box,
+          "div",
+          date.toLocaleString(),
+          "small"
+        );
+      }
+    }
+
+    list.appendChild(box);
+  });
+}
+
+/* SEARCH */
+
+document.getElementById("search").addEventListener(
+  "input",
+  function() {
+    renderApps(this.value);
+  }
+);
+
+/* SHOW ALL REVIEWS */
+
+document.getElementById("showAll").addEventListener(
+  "click",
+  function() {
+    selectedApp = null;
+
+    document.getElementById("communityHeading").textContent =
+      "Community Reviews";
+
+    renderApps(document.getElementById("search").value);
+    renderReviews();
+  }
+);
+
+/* SUBMIT A REVIEW */
+
+document.getElementById("reviewForm").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("submitButton");
+
+    const username =
+      document.getElementById("username").value.trim();
+
+    const app_name =
+      document.getElementById("appName").value;
+
+    const rating =
+      Number(document.getElementById("rating").value);
+
+    const review =
+      document.getElementById("reviewText").value.trim();
+
+    if (!username || !review) {
+      showStatus("Please complete all fields.", false);
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+      const response = await fetch(
+        SUPABASE_URL + "/rest/v1/" + TABLE,
+        {
+          method: "POST",
+          headers: {
+            ...headers,
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({
+            username: username,
+            app_name: app_name,
+            rating: rating,
+            review: review
+          })
+        }
+      );
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText || "Review submission failed.");
+      }
+
+      showStatus("Success! Your review has been submitted.", true);
+
+      document.getElementById("reviewText").value = "";
+
+      selectedApp = null;
+
+      document.getElementById("communityHeading").textContent =
+        "Community Reviews";
+
+      await loadReviews();
+
+    } catch (error) {
+      showStatus(
+        "Could not submit review: " + error.message,
+        false
+      );
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Submit Review";
+    }
+  }
+);
+
+/* START APP */
+
+renderApps();
+loadReviews();
+
+</script>
+
+</body>
+</html>
